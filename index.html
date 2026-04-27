@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive teaching module on diatomic molecular dipole moments, electronegativity, and machine-learning insights inspired by recent ACS Omega research." />
+  <title>Beyond Electronegativity | Diatomic Dipole Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="hero" id="top">
+    <nav class="topbar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark">μ</span>
+        <span>Beyond Electronegativity</span>
+      </div>
+      <div class="navlinks">
+        <a href="#explorer">Explorer</a>
+        <a href="#challenge">Challenge</a>
+        <a href="#lesson">Lesson</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Diatomic Dipole Explorer</p>
+        <h1>Does electronegativity difference tell the whole story?</h1>
+        <p class="lead">
+          Explore why some diatomic molecules show unexpectedly large dipole moments.
+          This teaching module connects introductory bond polarity with recent machine-learning research.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#explorer">Start exploring</a>
+          <a class="button ghost" href="#challenge">Try challenge mode</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Animated molecular dipole illustration">
+        <div class="molecule-stage">
+          <div class="atom atom-a" id="heroAtomA">Cs</div>
+          <div class="bond"></div>
+          <div class="atom atom-b" id="heroAtomB">I</div>
+          <div class="dipole-arrow"><span></span></div>
+        </div>
+        <div class="hero-metric">
+          <span class="metric-label">Selected example</span>
+          <strong id="heroMolecule">CsI</strong>
+        </div>
+        <div class="hero-metric split">
+          <div>
+            <span class="metric-label">Dipole moment</span>
+            <strong id="heroDipole">11.73 D</strong>
+          </div>
+          <div>
+            <span class="metric-label">Δχ</span>
+            <strong id="heroDelta">1.87</strong>
+          </div>
+        </div>
+        <p class="mini-note">Large dipole moments can reflect more than a simple electronegativity-difference rule.</p>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section intro-panel">
+      <div class="section-title">
+        <p class="eyebrow">Teaching goal</p>
+        <h2>From textbook intuition to current research</h2>
+      </div>
+      <div class="three-cards">
+        <article class="concept-card">
+          <span class="chip">1</span>
+          <h3>Start with the familiar rule</h3>
+          <p>Students often learn that larger electronegativity differences imply greater bond polarity.</p>
+        </article>
+        <article class="concept-card">
+          <span class="chip">2</span>
+          <h3>Test the rule with data</h3>
+          <p>Compare Δχ values with experimental, high-level theoretical, or model-predicted dipole moments.</p>
+        </article>
+        <article class="concept-card">
+          <span class="chip">3</span>
+          <h3>Build deeper chemical intuition</h3>
+          <p>Discuss why periodic trends, atomic size, ionization potential, and electron affinity also matter.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section explorer" id="explorer">
+      <div class="section-title compact">
+        <p class="eyebrow">Interactive explorer</p>
+        <h2>Select a diatomic molecule</h2>
+        <p>Use the molecule selector or click a point in the graph to compare electronegativity difference and dipole moment.</p>
+      </div>
+
+      <div class="explorer-layout">
+        <aside class="control-panel">
+          <label for="moleculeSelect">Molecule</label>
+          <select id="moleculeSelect" aria-label="Select molecule"></select>
+
+          <div class="selector-row">
+            <button class="small-button" id="previousMolecule" type="button">Previous</button>
+            <button class="small-button" id="nextMolecule" type="button">Next</button>
+          </div>
+
+          <div class="scale-block">
+            <span>Filter by dipole moment</span>
+            <input id="dipoleFilter" type="range" min="0" max="12" step="0.5" value="0" />
+            <p>Showing molecules ≥ <strong id="dipoleFilterValue">0.0 D</strong></p>
+          </div>
+
+          <button class="button full" id="surpriseButton" type="button">Show a counterintuitive case</button>
+        </aside>
+
+        <section class="molecule-panel" aria-live="polite">
+          <div class="molecule-visual">
+            <div class="atom large" id="atomA">Cs</div>
+            <div class="bond large-bond"></div>
+            <div class="atom large" id="atomB">I</div>
+            <div class="floating-dipole" id="floatingDipole">μ</div>
+          </div>
+
+          <div class="data-grid">
+            <div class="data-card">
+              <span>Molecule</span>
+              <strong id="moleculeName">CsI</strong>
+            </div>
+            <div class="data-card">
+              <span>Dipole moment</span>
+              <strong id="dipoleMoment">11.73 D</strong>
+            </div>
+            <div class="data-card">
+              <span>Δχ</span>
+              <strong id="deltaChi">1.87</strong>
+            </div>
+            <div class="data-card">
+              <span>Data type</span>
+              <strong id="dataType">CCSD(T)</strong>
+            </div>
+          </div>
+
+          <div class="insight-box" id="insightBox">
+            CsI appears among the highest-dipole examples. It fits the familiar idea that heavy alkali halides can be highly polar, but the full data set shows the story is richer than Δχ alone.
+          </div>
+        </section>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <p class="eyebrow">Data view</p>
+            <h3>Dipole moment vs. electronegativity difference</h3>
+          </div>
+          <p>Click any point.</p>
+        </div>
+        <canvas id="scatterCanvas" width="1100" height="560" aria-label="Scatter plot of dipole moment versus electronegativity difference" role="img"></canvas>
+      </div>
+    </section>
+
+    <section class="section challenge" id="challenge">
+      <div class="section-title compact">
+        <p class="eyebrow">Challenge mode</p>
+        <h2>Which molecule has the larger dipole moment?</h2>
+        <p>Use your intuition first. Then compare it with the curated research-based data.</p>
+      </div>
+
+      <div class="challenge-card">
+        <div class="score-row">
+          <span>Score: <strong id="score">0</strong></span>
+          <span>Round: <strong id="round">1</strong>/8</span>
+        </div>
+        <div class="duel" id="duelArea">
+          <button class="duel-card" id="choiceA" type="button"></button>
+          <button class="duel-card" id="choiceB" type="button"></button>
+        </div>
+        <div class="feedback" id="feedback">Choose the molecule you think has the larger dipole moment.</div>
+        <button class="button primary" id="nextQuestion" type="button">Next question</button>
+      </div>
+    </section>
+
+    <section class="section lesson" id="lesson">
+      <div class="section-title compact">
+        <p class="eyebrow">Lesson path</p>
+        <h2>Suggested classroom use</h2>
+      </div>
+      <div class="timeline">
+        <article>
+          <span>Step 1</span>
+          <h3>Ask the prediction question</h3>
+          <p>Which diatomic molecule should have the largest dipole moment if we reason only from electronegativity difference?</p>
+        </article>
+        <article>
+          <span>Step 2</span>
+          <h3>Compare with selected data</h3>
+          <p>Use the graph to identify where the simple rule works and where it becomes incomplete.</p>
+        </article>
+        <article>
+          <span>Step 3</span>
+          <h3>Introduce the research update</h3>
+          <p>Discuss how machine learning can screen many molecules and reveal patterns that challenge chemical intuition.</p>
+        </article>
+        <article>
+          <span>Step 4</span>
+          <h3>Return to the core chemistry</h3>
+          <p>Connect the result back to polarity, partial ionic character, atomic properties, and the limits of simplified models.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section prompt-workflow">
+      <div class="section-title compact">
+        <p class="eyebrow">AI-assisted teaching design</p>
+        <h2>How this module supports the Perspective proposal</h2>
+        <p>
+          This app illustrates how a recently published chemistry article and its open computational resources can be transformed into a classroom-ready interactive module through teacher-led prompt refinement.
+        </p>
+      </div>
+      <div class="workflow-grid">
+        <div class="workflow-step"><strong>Research article</strong><span>Identify a current finding with teaching value.</span></div>
+        <div class="workflow-step"><strong>Pedagogical prompt</strong><span>Convert the finding into a student question.</span></div>
+        <div class="workflow-step"><strong>Prototype</strong><span>Build an interactive graph, selector, and challenge mode.</span></div>
+        <div class="workflow-step"><strong>Teacher review</strong><span>Check accuracy, simplify responsibly, and cite the original source.</span></div>
+      </div>
+    </section>
+
+    <section class="section sources" id="sources">
+      <div class="section-title compact">
+        <p class="eyebrow">Sources and attribution</p>
+        <h2>Research basis</h2>
+      </div>
+      <div class="source-card">
+        <p>
+          This educational module is inspired by the ACS Omega article
+          <em>“What is the Diatomic Molecule with the Largest Dipole Moment?”</em>
+          by Ahmed Elhalawani, Ruiren Shi, Mateo Londoño, Michał Tomza, and Jesús Pérez-Ríos.
+        </p>
+        <p>
+          The module uses a small curated teaching subset of values reported or discussed in the article. It is not a replacement for the original paper, supplementary information, or computational repository.
+        </p>
+        <div class="source-links">
+          <a href="https://doi.org/10.1021/acsomega.5c09766" target="_blank" rel="noreferrer">Original ACS Omega article</a>
+          <a href="https://github.com/ahmedelhalawani/Dipoles" target="_blank" rel="noreferrer">Accompanying code repository</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Beyond Electronegativity: Diatomic Dipole Explorer · Educational adaptation for chemistry teaching.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
